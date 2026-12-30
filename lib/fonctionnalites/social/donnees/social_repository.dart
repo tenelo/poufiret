@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../global/config/env.dart';
+import '../../../global/json/page_suite.dart';
 import '../metier_domaine/commentaire.dart';
 
 /// Résultat d'un toggle : état (allumé/éteint) + compteur à jour.
@@ -52,14 +53,23 @@ class SocialRepository {
   }
 
   /// GET /social/commentaires/articles/?article=<id> — liste racines + réponses.
-  Future<List<Commentaire>> commentairesArticle(int articleId) async {
+  Future<List<Commentaire>> commentairesArticle(int articleId) async =>
+      (await pageCommentairesArticle(articleId)).elements;
+
+  /// Une page de [commentairesArticle] (`?page=&page_size=`).
+  Future<PageSuite<Commentaire>> pageCommentairesArticle(
+    int articleId, {
+    int page = 1,
+  }) async {
     final r = await _dio.get(
       '${Env.apiPrefix}/social/commentaires/articles/',
-      queryParameters: {'article': articleId},
+      queryParameters: {
+        'article': articleId,
+        'page': page,
+        'page_size': taillePageListe,
+      },
     );
-    final data = r.data as Map<String, dynamic>;
-    final results = (data['results'] as List).cast<Map<String, dynamic>>();
-    return results.map(Commentaire.fromJson).toList();
+    return PageSuite.depuis(r.data, Commentaire.fromJson);
   }
 
   /// POST /social/commentaires/articles/ — poster (parent=null) ou répondre.
@@ -87,14 +97,23 @@ class SocialRepository {
   }
 
   /// GET /social/commentaires/partenaires/?partenaire=<id> — liste + reponses.
-  Future<List<Commentaire>> commentairesPartenaire(int partenaireId) async {
+  Future<List<Commentaire>> commentairesPartenaire(int partenaireId) async =>
+      (await pageCommentairesPartenaire(partenaireId)).elements;
+
+  /// Une page de [commentairesPartenaire] (`?page=&page_size=`).
+  Future<PageSuite<Commentaire>> pageCommentairesPartenaire(
+    int partenaireId, {
+    int page = 1,
+  }) async {
     final r = await _dio.get(
       '${Env.apiPrefix}/social/commentaires/partenaires/',
-      queryParameters: {'partenaire': partenaireId},
+      queryParameters: {
+        'partenaire': partenaireId,
+        'page': page,
+        'page_size': taillePageListe,
+      },
     );
-    final data = r.data as Map<String, dynamic>;
-    final results = (data['results'] as List).cast<Map<String, dynamic>>();
-    return results.map(Commentaire.fromJson).toList();
+    return PageSuite.depuis(r.data, Commentaire.fromJson);
   }
 
   /// POST /social/commentaires/partenaires/ — poster ou repondre.

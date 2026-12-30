@@ -1,3 +1,4 @@
+import '../../../global/json/page_suite.dart';
 import '../metier_domaine/partenaire_categorie.dart';
 import 'package:dio/dio.dart';
 import 'package:poufiret/fonctionnalites/catalogue/metier_domaine/article_liste.dart';
@@ -42,10 +43,13 @@ class CatalogueRepository {
     int? categorie,
     String? recherche,
     int? partenaire,
+    int page = 1,
   }) async {
     final r = await _dio.get(
       '${Env.apiPrefix}/catalogue/articles/',
       queryParameters: {
+        'page': page,
+        'page_size': taillePageListe,
         if (partenaire != null) 'partenaire': partenaire,
         if (categorie != null) 'categorie': categorie,
         if (recherche != null && recherche.isNotEmpty) 'recherche': recherche,
@@ -59,6 +63,20 @@ class CatalogueRepository {
     final results = (data['results'] as List).cast<Map<String, dynamic>>();
     return results.map(ArticleListe.fromJson).toList();
   }
+
+  /// Page suivante (2, 3…) des articles d'une catégorie.
+  Future<PageSuite<ArticleListe>> pageArticles({
+    required int page,
+    int? categorie,
+    int? partenaire,
+  }) async => PageSuite.depuis(
+    await articlesBrut(
+      categorie: categorie,
+      partenaire: partenaire,
+      page: page,
+    ),
+    ArticleListe.fromJson,
+  );
 
   Future<List<ArticleListe>> articles({
     int? categorie,

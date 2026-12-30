@@ -5,6 +5,7 @@ import '../donnees/orders_providers.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../global/ui/notificateur.dart';
 import '../../../global/ui/format_montant.dart';
+import '../../../global/widgets/liste_paginee.dart';
 import '../metier_domaine/orders_models.dart';
 
 /// Repli pour une ancienne réponse sans `transitions_possibles` : les
@@ -60,12 +61,24 @@ class EcranCommandesPartenaire extends ConsumerWidget {
                 return Center(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: maxWidth),
-                    child: ListView.separated(
-                      padding: const EdgeInsets.all(12),
-                      itemCount: commandes.length,
-                      separatorBuilder: (_, i) => const SizedBox(height: 12),
-                      itemBuilder: (context, i) =>
-                          _CarteCommandeRecue(commande: commandes[i]),
+                    child: ListePaginee<Commande>(
+                      premiere: commandes,
+                      identifiant: (c) => c.id,
+                      charger: (page) => ref
+                          .read(ordersRepositoryProvider)
+                          .pageCommandesPartenaire(page: page),
+                      builder: (context, etat) => ListView.separated(
+                        padding: const EdgeInsets.all(12),
+                        itemCount: etat.elements.length + 1,
+                        separatorBuilder: (_, i) => const SizedBox(height: 12),
+                        itemBuilder: (context, i) {
+                          if (i == etat.elements.length) return etat.pied;
+                          etat.approche(i);
+                          return _CarteCommandeRecue(
+                            commande: etat.elements[i],
+                          );
+                        },
+                      ),
                     ),
                   ),
                 );

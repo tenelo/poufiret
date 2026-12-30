@@ -10,6 +10,7 @@ import 'package:poufiret/fonctionnalites/catalogue/donnees/catalogue_providers.d
 import 'package:poufiret/fonctionnalites/catalogue/metier_domaine/article_liste.dart';
 import 'package:poufiret/fonctionnalites/catalogue/screens/ecran_article_detail.dart';
 import '../../../global/widgets/image_reseau.dart';
+import '../../../global/widgets/liste_paginee.dart';
 import 'package:poufiret/fonctionnalites/catalogue/widgets/lecteur_video.dart';
 import 'package:poufiret/fonctionnalites/catalogue/metier_domaine/video_article.dart';
 
@@ -99,25 +100,73 @@ class EcranArticles extends ConsumerWidget {
                     partenaireId: partenaireId,
                   ),
                 ),
-                child: GridView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(16),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: nbColonnes,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
-                    childAspectRatio: 0.75, // vignette plus haute que large
-                  ),
-                  itemCount: articles.length,
-                  itemBuilder: (context, i) => _VignetteArticle(
-                    article: articles[i],
-                    modeTransaction: modeTransaction,
-                  ),
+                child: _GrilleArticles(
+                  articles: articles,
+                  nbColonnes: nbColonnes,
+                  categorieId: categorieId,
+                  partenaireId: partenaireId,
+                  modeTransaction: modeTransaction,
                 ),
               );
             },
           );
         },
+      ),
+    );
+  }
+}
+
+/// Grille d'articles ; les pages suivantes se chargent au défilement.
+class _GrilleArticles extends ConsumerWidget {
+  const _GrilleArticles({
+    required this.articles,
+    required this.nbColonnes,
+    required this.categorieId,
+    required this.partenaireId,
+    required this.modeTransaction,
+  });
+
+  /// Première page.
+  final List<ArticleListe> articles;
+  final int nbColonnes;
+  final int categorieId;
+  final int? partenaireId;
+  final String modeTransaction;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListePaginee<ArticleListe>(
+      premiere: articles,
+      identifiant: (a) => a.id,
+      charger: (page) => ref.read(catalogueRepositoryProvider).pageArticles(
+            page: page,
+            categorie: categorieId,
+            partenaire: partenaireId,
+          ),
+      builder: (context, etat) => CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: nbColonnes,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+                childAspectRatio: 0.75, // vignette plus haute que large
+              ),
+              itemCount: etat.elements.length,
+              itemBuilder: (context, i) {
+                etat.approche(i);
+                return _VignetteArticle(
+                  article: etat.elements[i],
+                  modeTransaction: modeTransaction,
+                );
+              },
+            ),
+          ),
+          SliverToBoxAdapter(child: etat.pied),
+        ],
       ),
     );
   }
@@ -179,21 +228,13 @@ class _OngletArticles extends ConsumerWidget {
                   partenaireId: partenaireId,
                 ),
               ),
-              child: GridView.builder(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: nbColonnes,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 0.75,
-                ),
-                itemCount: articles.length,
-                itemBuilder: (context, i) => _VignetteArticle(
-                  article: articles[i],
+              child: _GrilleArticles(
+                  articles: articles,
+                  nbColonnes: nbColonnes,
+                  categorieId: categorieId,
+                  partenaireId: partenaireId,
                   modeTransaction: modeTransaction,
                 ),
-              ),
             );
           },
         );

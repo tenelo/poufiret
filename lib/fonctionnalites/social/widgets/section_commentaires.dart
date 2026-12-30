@@ -3,6 +3,7 @@ import 'package:poufiret/global/config/config.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:poufiret/global/errors/api_exception.dart';
 import 'package:poufiret/global/ui/notificateur.dart';
+import 'package:poufiret/global/widgets/liste_paginee.dart';
 import 'package:poufiret/fonctionnalites/auth/screens/auth_notifier.dart';
 import 'package:poufiret/fonctionnalites/social/donnees/social_providers.dart';
 import 'package:poufiret/fonctionnalites/social/metier_domaine/commentaire.dart';
@@ -138,10 +139,27 @@ class _SectionCommentairesState extends ConsumerState<SectionCommentaires> {
                 child: Text('Sois le premier à commenter.'),
               );
             }
-            return Column(
-              children: commentaires
-                  .map(
-                    (c) => _Commentaire(
+            // La section est au milieu d'une page qui défile : la suite
+            // s'ouvre par un bouton plutôt qu'au défilement.
+            return ListePaginee<Commentaire>(
+              premiere: commentaires,
+              identifiant: (c) => c.id,
+              charger: (page) {
+                final repo = ref.read(socialRepositoryProvider);
+                return _estPartenaire
+                    ? repo.pageCommentairesPartenaire(
+                        widget.partenaireId!,
+                        page: page,
+                      )
+                    : repo.pageCommentairesArticle(
+                        widget.articleId!,
+                        page: page,
+                      );
+              },
+              builder: (context, etat) => Column(
+                children: [
+                  for (final c in etat.elements)
+                    _Commentaire(
                       commentaire: c,
                       monId: monId,
                       typeComm: _typeComm,
@@ -149,8 +167,15 @@ class _SectionCommentairesState extends ConsumerState<SectionCommentaires> {
                       onSupprimer: () => _supprimer(c.id),
                       onSupprimerReponse: _supprimer,
                     ),
-                  )
-                  .toList(),
+                  if (etat.aSuite && !etat.chargement && etat.erreur == null)
+                    TextButton(
+                      onPressed: etat.chargerSuite,
+                      child: const Text('Voir plus de commentaires'),
+                    )
+                  else
+                    etat.pied,
+                ],
+              ),
             );
           },
         ),

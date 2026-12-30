@@ -8,6 +8,7 @@ import '../../../global/config/config.dart';
 import '../../../global/ui/notificateur.dart';
 import '../../../global/ui/squelette.dart';
 import '../../../global/ui/format_montant.dart';
+import '../../../global/widgets/liste_paginee.dart';
 import '../metier_domaine/orders_models.dart';
 import '../../avis/metier_domaine/avis.dart';
 import '../../avis/widgets/widgets_avis.dart';
@@ -86,11 +87,10 @@ class _EcranCommandesState extends ConsumerState<EcranCommandes> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = commandesProvider(
-      q: _q.isEmpty ? null : _q,
-      du: _plage == null ? null : _versIso(_plage!.start),
-      au: _plage == null ? null : _versIso(_plage!.end),
-    );
+    final q = _q.isEmpty ? null : _q;
+    final du = _plage == null ? null : _versIso(_plage!.start);
+    final au = _plage == null ? null : _versIso(_plage!.end);
+    final provider = commandesProvider(q: q, du: du, au: au);
     final async = ref.watch(provider);
     final plage = _plage;
 
@@ -165,13 +165,33 @@ class _EcranCommandesState extends ConsumerState<EcranCommandes> {
                         onRefresh: () async => ref.invalidate(provider),
                         child: commandes.isEmpty
                             ? const _Vide()
-                            : ListView.separated(
-                                padding: const EdgeInsets.all(12),
-                                itemCount: commandes.length,
-                                separatorBuilder: (_, i) =>
-                                    const SizedBox(height: 8),
-                                itemBuilder: (context, i) =>
-                                    _CarteCommande(commande: commandes[i]),
+                            : ListePaginee<Commande>(
+                                key: ValueKey('$q|$du|$au'),
+                                premiere: commandes,
+                                identifiant: (c) => c.id,
+                                charger: (page) => ref
+                                    .read(ordersRepositoryProvider)
+                                    .pageCommandes(
+                                      page: page,
+                                      q: q,
+                                      du: du,
+                                      au: au,
+                                    ),
+                                builder: (context, etat) => ListView.separated(
+                                  padding: const EdgeInsets.all(12),
+                                  itemCount: etat.elements.length + 1,
+                                  separatorBuilder: (_, i) =>
+                                      const SizedBox(height: 8),
+                                  itemBuilder: (context, i) {
+                                    if (i == etat.elements.length) {
+                                      return etat.pied;
+                                    }
+                                    etat.approche(i);
+                                    return _CarteCommande(
+                                      commande: etat.elements[i],
+                                    );
+                                  },
+                                ),
                               ),
                       ),
                     ),

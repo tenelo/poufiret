@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../global/config/env.dart';
+import '../../../global/json/page_suite.dart';
 import '../metier_domaine/orders_models.dart';
 
 class OrdersRepository {
@@ -126,32 +127,49 @@ class OrdersRepository {
     String? q,
     String? du,
     String? au,
+  }) async =>
+      (await pageCommandes(statut: statut, q: q, du: du, au: au)).elements;
+
+  /// Une page de [commandes] (`?page=&page_size=`).
+  Future<PageSuite<Commande>> pageCommandes({
+    int page = 1,
+    String? statut,
+    String? q,
+    String? du,
+    String? au,
   }) async {
     final r = await _dio.get(
       '${Env.apiPrefix}/orders/commandes/',
       queryParameters: {
+        'page': page,
+        'page_size': taillePageListe,
         if (statut != null) 'statut': statut,
         if (q != null && q.isNotEmpty) 'q': q,
         if (du != null) 'du': du,
         if (au != null) 'au': au,
       },
     );
-    return (r.data as List)
-        .cast<Map<String, dynamic>>()
-        .map(Commande.fromJson)
-        .toList();
+    return PageSuite.depuis(r.data, Commande.fromJson);
   }
 
 /// GET /orders/commandes/partenaire/ — commandes reçues par le partenaire.
-  Future<List<Commande>> commandesPartenaire({String? statut}) async {
+  Future<List<Commande>> commandesPartenaire({String? statut}) async =>
+      (await pageCommandesPartenaire(statut: statut)).elements;
+
+  /// Une page de [commandesPartenaire] (`?page=&page_size=`).
+  Future<PageSuite<Commande>> pageCommandesPartenaire({
+    int page = 1,
+    String? statut,
+  }) async {
     final r = await _dio.get(
       '${Env.apiPrefix}/orders/commandes/partenaire/',
-      queryParameters: {if (statut != null) 'statut': statut},
+      queryParameters: {
+        'page': page,
+        'page_size': taillePageListe,
+        if (statut != null) 'statut': statut,
+      },
     );
-    return (r.data as List)
-        .cast<Map<String, dynamic>>()
-        .map(Commande.fromJson)
-        .toList();
+    return PageSuite.depuis(r.data, Commande.fromJson);
   }
 
   /// GET /orders/commandes/<id>/ — détail d'une commande.
