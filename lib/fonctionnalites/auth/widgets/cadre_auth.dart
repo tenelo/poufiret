@@ -126,7 +126,7 @@ class _EnTete extends StatelessWidget {
   }
 }
 
-/// Marque de l'app : monogramme dans un carré arrondi et nom.
+/// Marque de l'app : logo dans un carré arrondi et nom.
 class MarquePoufiret extends StatelessWidget {
   const MarquePoufiret({super.key});
 
@@ -151,20 +151,18 @@ class MarquePoufiret extends StatelessWidget {
               ),
             ],
           ),
-          child: Text(
-            'T',
-            // Exception : le monogramme de la marque garde sa graisse.
-            style: textes.headlineLarge?.copyWith(
-              fontSize: 36,
-              height: 1,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xFF1D4FA3),
-            ),
+          child: Image.asset(
+            'assets/images/logo_tchilmin.png',
+            width: 60,
+            height: 60,
+            filterQuality: FilterQuality.medium,
+            // Le nom est écrit juste en dessous.
+            excludeFromSemantics: true,
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          'TCHILMIN',
+          'TCHILMIN SERVICES',
           style: textes.headlineSmall?.copyWith(
             color: Colors.white,
             fontSize: 22,

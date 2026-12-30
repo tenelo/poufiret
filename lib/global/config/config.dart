@@ -22,6 +22,11 @@ class Config {
   static Color get couleurPrimaire =>
       _c(const Color(0xFF1D4FA3), const Color(0xFF6EA2F0));
 
+  /// Bleu du logo TCHILMIN (nom de l'app à l'accueil). Bleu clair en sombre,
+  /// où le bleu du logo serait illisible.
+  static Color get couleurLogo =>
+      _c(const Color(0xFF012B55), const Color(0xFF6EA2F0));
+
   /// Texte/icônes posés sur [couleurPrimaire].
   static Color get couleurSurPrimaire =>
       _c(Colors.white, const Color(0xFF0F2038));

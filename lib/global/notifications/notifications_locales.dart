@@ -28,7 +28,7 @@ class NotificationsLocales {
     if (_pret) return;
 
     const paramAndroid =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('ic_notification');
     const params = InitializationSettings(android: paramAndroid);
     await _plugin.initialize(
       params,

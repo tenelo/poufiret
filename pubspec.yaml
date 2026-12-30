@@ -90,7 +90,9 @@ dev_dependencies:
 flutter_launcher_icons:
   remove_alpha_ios: true
   android: true
-  image_path: "assets/ico/ico.png"
+  image_path: "assets/ico/tchilmin.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/ico/tchilmin_premier_plan.png"
 
 
 # For information on the generic Dart part of this file, see the

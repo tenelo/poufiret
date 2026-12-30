@@ -77,7 +77,14 @@ class _EcranCategoriesState extends ConsumerState<EcranCategories> {
             ),
           ),
         ),
-        title: const Text('TCHILMIN'),
+        // Réduit au lieu d'être coupé sur les petits écrans.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'TCHILMIN SERVICES',
+            style: TextStyle(color: Config.couleurLogo),
+          ),
+        ),
         actions: [
           _BoutonCarre(
             icone: Icons.shopping_cart_outlined,

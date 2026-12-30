@@ -122,48 +122,150 @@ class _AppShellState extends ConsumerState<AppShell> {
           );
         }
 
-        // Barre basse flottante : détachée des bords, coins arrondis,
-        // ombre douce ; l'onglet actif est une pastille bleue pleine.
+        // Barre basse flottante, détachée des bords (voir _BarreFlottante).
         return Scaffold(
           body: body,
           bottomNavigationBar: SafeArea(
+            top: false,
             // Evite que la barre basse chevauche le bandeau hors-ligne.
-            minimum: const EdgeInsets.only(bottom: 5),
+            minimum: const EdgeInsets.only(bottom: 10),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 0, 14, 0),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Config.couleurSurface,
-                  borderRadius: BorderRadius.circular(26),
-                  border: Border.all(color: Config.couleurBordure),
-                  boxShadow: Config.ombre,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(26),
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeBottom: true,
-                    child: NavigationBar(
-                      height: 62,
-                      backgroundColor: Colors.transparent,
-                      selectedIndex: _index,
-                      onDestinationSelected: _onTap,
-                      destinations: [
-                        for (final d in kDestinations)
-                          NavigationDestination(
-                            icon: Icon(d.icon),
-                            selectedIcon: Icon(d.selectedIcon),
-                            label: d.label,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: _BarreFlottante(index: _index, onTap: _onTap),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+/// Barre basse flottante : l'onglet actif s'élargit en capsule bleue (icône et
+/// nom côte à côte), les autres montrent l'icône au-dessus du nom.
+class _BarreFlottante extends StatelessWidget {
+  const _BarreFlottante({required this.index, required this.onTap});
+
+  final int index;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Config.couleurSurface,
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(color: Config.couleurBordure),
+        boxShadow: [
+          BoxShadow(
+            color: Config.couleurPrimaireFoncee.withValues(alpha: 0.16),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: SizedBox(
+          height: 64,
+          child: Padding(
+            padding: const EdgeInsets.all(7),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < kDestinations.length; i++)
+                  _OngletFlottant(
+                    destination: kDestinations[i],
+                    actif: i == index,
+                    onTap: () => onTap(i),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OngletFlottant extends StatelessWidget {
+  const _OngletFlottant({
+    required this.destination,
+    required this.actif,
+    required this.onTap,
+  });
+
+  final AppDestination destination;
+  final bool actif;
+  final VoidCallback onTap;
+
+  static const _duree = Duration(milliseconds: 280);
+
+  @override
+  Widget build(BuildContext context) {
+    final couleur = actif ? Colors.white : Config.couleurTexteSecondaire;
+    final icone = Icon(
+      actif ? destination.selectedIcon : destination.icon,
+      size: 23,
+      color: couleur,
+    );
+    final nom = Text(
+      destination.label,
+      maxLines: 1,
+      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+        color: couleur,
+        fontSize: actif ? 13 : 10.5,
+        fontWeight: actif ? FontWeight.w600 : FontWeight.w500,
+      ),
+    );
+    // La largeur est une part (flex) de la rangée : le total ne déborde
+    // jamais, même en changeant d'onglet pendant l'animation.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: actif ? 1.8 : 1.0),
+      duration: _duree,
+      curve: Curves.easeOutCubic,
+      builder: (context, part, enfant) =>
+          Expanded(flex: (part * 1000).round(), child: enfant!),
+      child: Semantics(
+        button: true,
+        selected: actif,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(25),
+          child: AnimatedContainer(
+            duration: _duree,
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(horizontal: actif ? 10 : 3),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(25),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                // Même dégradé que l'en-tête de connexion.
+                colors: [
+                  const Color(0xFF2563C0).withValues(alpha: actif ? 1 : 0),
+                  Config.couleurPrimaireFoncee.withValues(
+                    alpha: actif ? 1 : 0,
+                  ),
+                ],
+              ),
+            ),
+            // Rétrécit au lieu de déborder (petits écrans, grande police).
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: actif
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [icone, const SizedBox(width: 6), nom],
+                    )
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [icone, const SizedBox(height: 2), nom],
+                    ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
