@@ -112,7 +112,7 @@ class _EcranConnexionState extends ConsumerState<EcranConnexion> {
 
   Future<void> _deverrouillerEmpreinte() async {
     final ok = await ServiceBiometrie().authentifier(
-      raison: 'Déverrouillez Poufiret avec votre empreinte',
+      raison: 'Déverrouillez TCHILMIN avec votre empreinte',
     );
     if (!ok) return; // annulation/échec → l'utilisateur peut taper son PIN
 

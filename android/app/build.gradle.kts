@@ -15,8 +15,20 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Cle de signature TCHILMIN : gardee HORS du depot (D:/App/Bloc/cles).
+// Absente (autre poste) : l'APK est signee avec la cle de test, a ne pas
+// distribuer.
+val cleFichier = rootProject.file("../../cles/key.properties")
+val cleDisponible = cleFichier.exists()
+val cleProps = Properties()
+if (cleDisponible) {
+    cleFichier.reader(Charsets.UTF_8).use { cleProps.load(it) }
+} else {
+    logger.warn("ATTENTION : cles/key.properties absent, APK signee avec la cle de TEST.")
+}
+
 android {
-    namespace = "cloud.tenelo.poufiret"
+    namespace = "cloud.tenelo.tchilmin"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,7 +40,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "cloud.tenelo.poufiret"
+        applicationId = "cloud.tenelo.tchilmin"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -38,11 +50,20 @@ android {
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
+    signingConfigs {
+        if (cleDisponible) {
+            create("release") {
+                storeFile = cleFichier.resolveSibling(cleProps.getProperty("storeFile"))
+                storePassword = cleProps.getProperty("storePassword")
+                keyAlias = cleProps.getProperty("keyAlias")
+                keyPassword = cleProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (cleDisponible) "release" else "debug")
         }
     }
 }

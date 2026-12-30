@@ -78,7 +78,7 @@ class _InterrupteurWhatsappExterneState
                 ? 'Enregistrez d\'abord votre numéro WhatsApp ci-dessus pour '
                       'pouvoir l\'afficher.'
                 : 'Un bouton WhatsApp vert apparaît sur vos pages. La '
-                      'messagerie Poufiret reste disponible.',
+                      'messagerie TCHILMIN reste disponible.',
           ),
           value: _actif && !sansNumero,
           onChanged: sansNumero || _envoi ? null : _basculer,

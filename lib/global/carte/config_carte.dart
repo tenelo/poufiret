@@ -18,7 +18,7 @@ class ConfigCarte {
 
   /// Identifiant de l'app (User-Agent des requetes de tuiles, exige par la
   /// politique d'OpenStreetMap). Meme valeur que l'applicationId Android.
-  static const identifiantApp = 'cloud.tenelo.poufiret';
+  static const identifiantApp = 'cloud.tenelo.tchilmin';
 
   /// Mention legale obligatoire, toujours affichee sur la carte.
   static const attribution = 'OpenStreetMap contributors';

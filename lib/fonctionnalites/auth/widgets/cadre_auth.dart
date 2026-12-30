@@ -152,7 +152,7 @@ class MarquePoufiret extends StatelessWidget {
             ],
           ),
           child: Text(
-            'P',
+            'T',
             // Exception : le monogramme de la marque garde sa graisse.
             style: textes.headlineLarge?.copyWith(
               fontSize: 36,
@@ -164,7 +164,7 @@ class MarquePoufiret extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Poufiret',
+          'TCHILMIN',
           style: textes.headlineSmall?.copyWith(
             color: Colors.white,
             fontSize: 22,

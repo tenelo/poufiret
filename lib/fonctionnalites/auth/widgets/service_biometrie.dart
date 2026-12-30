@@ -29,7 +29,7 @@ class ServiceBiometrie {
   /// Lance l'invite biométrique. Renvoie vrai si l'utilisateur s'est
   /// authentifié, faux sinon (annulation, échec, indisponibilité).
   Future<bool> authentifier({
-    String raison = 'Confirmez votre identité pour accéder à Poufiret',
+    String raison = 'Confirmez votre identité pour accéder à TCHILMIN',
   }) async {
     try {
       return await _auth.authenticate(

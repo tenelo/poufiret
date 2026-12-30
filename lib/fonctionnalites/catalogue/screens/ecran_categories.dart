@@ -77,7 +77,7 @@ class _EcranCategoriesState extends ConsumerState<EcranCategories> {
             ),
           ),
         ),
-        title: const Text('Poufiret'),
+        title: const Text('TCHILMIN'),
         actions: [
           _BoutonCarre(
             icone: Icons.shopping_cart_outlined,

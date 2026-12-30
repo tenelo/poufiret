@@ -145,7 +145,7 @@ void main() {
       expect(
         lienWhatsappExterne('2250707070707').toString(),
         'https://wa.me/2250707070707?text=Bonjour%2C%20je%20vous%20contacte'
-        '%20via%20Poufiret.',
+        '%20via%20TCHILMIN.',
       );
       expect(
         lienWhatsappExterne(

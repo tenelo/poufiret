@@ -25,7 +25,7 @@ Future<bool> proposerActivationBiometrie({
     builder: (ctx) => DialogueAuth(
       icone: Icons.fingerprint_rounded,
       titre: 'Activer l\'empreinte ?',
-      texte: 'Déverrouillez Poufiret plus rapidement avec votre empreinte '
+      texte: 'Déverrouillez TCHILMIN plus rapidement avec votre empreinte '
           'digitale, sans retaper votre code PIN.',
       actionPrincipale: 'Activer',
       onPrincipale: () => Navigator.pop(ctx, true),

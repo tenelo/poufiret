@@ -12,7 +12,7 @@ class EcranAccueil extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Poufiret'),
+        title: const Text('TCHILMIN'),
         
         actions: [
           IconButton(

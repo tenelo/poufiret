@@ -18,9 +18,9 @@ class NotificationsLocales {
       FlutterLocalNotificationsPlugin();
 
   static const _canalId = 'poufiret_messages';
-  static const _canalNom = 'Notifications Poufiret';
+  static const _canalNom = 'Notifications TCHILMIN';
   static const _canalDescription =
-      'Messages, commandes et interventions Poufiret';
+      'Messages, commandes et interventions TCHILMIN';
 
   bool _pret = false;
 
@@ -62,7 +62,7 @@ class NotificationsLocales {
     await initialiser();
 
     final notif = message.notification;
-    final titre = notif?.title ?? message.data['titre'] ?? 'Poufiret';
+    final titre = notif?.title ?? message.data['titre'] ?? 'TCHILMIN';
     final corps = notif?.body ?? message.data['corps'] ?? '';
     if (corps.isEmpty && notif == null) return;
 

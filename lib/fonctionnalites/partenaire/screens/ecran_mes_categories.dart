@@ -48,7 +48,7 @@ class EcranMesCategories extends ConsumerWidget {
                 padding: EdgeInsets.all(24),
                 child: Text(
                   'Vous n\'êtes rattaché à aucune catégorie.\n'
-                  'Contactez l\'administration Poufiret.',
+                  'Contactez l\'administration TCHILMIN.',
                   textAlign: TextAlign.center,
                 ),
               ),

@@ -63,7 +63,7 @@ class _EcranConfidentialiteState extends ConsumerState<EcranConfidentialite> {
                   padding: const EdgeInsets.all(20),
                   children: [
                     Text(
-                      'Choisissez si Poufiret peut utiliser votre usage de '
+                      'Choisissez si TCHILMIN peut utiliser votre usage de '
                       'l\'application pour s\'améliorer. C\'est facultatif.',
                       style: theme.textTheme.bodyMedium,
                     ),

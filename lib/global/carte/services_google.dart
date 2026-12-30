@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'config_carte.dart';
 
-const _canal = MethodChannel('cloud.tenelo.poufiret/services');
+const _canal = MethodChannel('cloud.tenelo.tchilmin/services');
 
 /// Vrai si Google Maps peut s'afficher sur cet appareil.
 ///

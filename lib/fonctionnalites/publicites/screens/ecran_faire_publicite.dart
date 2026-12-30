@@ -442,7 +442,7 @@ class _EtapeFormulaireState extends ConsumerState<_EtapeFormulaire> {
         content: Text(
           'Votre publicité a été transmise.\n\n'
           'Réglez ${formatMontant(widget.formule.prix)} auprès de l\'administration '
-          'Poufiret. Dès le paiement confirmé et la publicité validée, '
+          'TCHILMIN. Dès le paiement confirmé et la publicité validée, '
           'elle sera diffusée pendant ${widget.formule.dureeJours} jour'
           '${widget.formule.dureeJours > 1 ? 's' : ''}.',
         ),

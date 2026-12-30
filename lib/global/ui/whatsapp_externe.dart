@@ -5,7 +5,7 @@
 library;
 
 /// Message prérempli à l'ouverture de WhatsApp.
-const messageWhatsapp = 'Bonjour, je vous contacte via Poufiret.';
+const messageWhatsapp = 'Bonjour, je vous contacte via TCHILMIN.';
 
 /// Vert WhatsApp (#25D366), réservé au bouton « WhatsApp ».
 const int couleurWhatsappValeur = 0xFF25D366;

@@ -1,4 +1,4 @@
-package cloud.tenelo.poufiret
+package cloud.tenelo.tchilmin
 
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
@@ -14,7 +14,7 @@ class MainActivity : FlutterFragmentActivity() {
         // s'afficherait pas, l'app bascule sur OpenStreetMap.
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "cloud.tenelo.poufiret/services"
+            "cloud.tenelo.tchilmin/services"
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "googlePlayDisponible" -> {

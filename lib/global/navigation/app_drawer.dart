@@ -119,7 +119,7 @@ class AppDrawer extends ConsumerWidget {
                   if (parcours != null && parcours.affichable)
                     ListTile(
                       leading: const Icon(Icons.explore_outlined),
-                      title: const Text('Découvrir Poufiret'),
+                      title: const Text('Découvrir TCHILMIN'),
                       onTap: () =>
                           ouvrir(EcranDecouvrirPoufiret(parcours: parcours)),
                     ),

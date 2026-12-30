@@ -175,7 +175,7 @@ class _EcranMonCompteState extends ConsumerState<EcranMonCompte> {
                                 leading: const Icon(Icons.shield_outlined),
                                 title: const Text('Confidentialité'),
                                 subtitle: const Text(
-                                  "Statistiques d'usage et IA de Poufiret.",
+                                  "Statistiques d'usage et IA de TCHILMIN.",
                                 ),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => Navigator.of(context).push(
@@ -193,7 +193,7 @@ class _EcranMonCompteState extends ConsumerState<EcranMonCompte> {
                                   ),
                                   title: const Text('Devenir partenaire'),
                                   subtitle: const Text(
-                                    'Vendez vos produits ou services sur Poufiret.',
+                                    'Vendez vos produits ou services sur TCHILMIN.',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
                                   onTap: () => Navigator.of(context).push(

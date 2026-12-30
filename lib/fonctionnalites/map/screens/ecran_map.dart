@@ -156,7 +156,7 @@ class _EcranMapState extends ConsumerState<EcranMap>
             icone: Icons.location_disabled_outlined,
             titre: 'Localisation nécessaire',
             description:
-                "Poufiret a besoin de ta position pour afficher les services les plus proches de toi.",
+                "TCHILMIN a besoin de ta position pour afficher les services les plus proches de toi.",
             labelAction: 'Autoriser la localisation',
             onAction: () => ref.invalidate(positionUtilisateurProvider),
           ),

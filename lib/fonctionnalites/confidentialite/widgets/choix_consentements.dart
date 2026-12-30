@@ -40,7 +40,7 @@ class _ChoixConsentementsState extends State<ChoixConsentements> {
               ? null
               : (v) => setState(() => _statistiques = v),
           title: const Text(
-            'Aider à améliorer Poufiret (statistiques anonymes d\'usage)',
+            'Aider à améliorer TCHILMIN (statistiques anonymes d\'usage)',
           ),
           subtitle: const Text(
             'Nous comptons ce qui est utilisé dans l\'application, sans '
@@ -52,7 +52,7 @@ class _ChoixConsentementsState extends State<ChoixConsentements> {
           value: _ia,
           onChanged: widget.enCours ? null : (v) => setState(() => _ia = v),
           title: const Text(
-            'Contribuer à l\'IA de Poufiret (amélioration des réponses)',
+            'Contribuer à l\'IA de TCHILMIN (amélioration des réponses)',
           ),
           subtitle: const Text(
             'Vos recherches nous aident à donner de meilleures réponses.',
@@ -116,7 +116,7 @@ Future<(bool statistiques, bool ia)?> ouvrirFeuilleConsentement(
             Text('Vos données, vos choix', style: theme.textTheme.titleLarge),
             const SizedBox(height: 6),
             Text(
-              'Choisissez si Poufiret peut utiliser votre usage de '
+              'Choisissez si TCHILMIN peut utiliser votre usage de '
               'l\'application pour s\'améliorer. C\'est facultatif.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: Config.couleurTexteSecondaire,

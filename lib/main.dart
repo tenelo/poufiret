@@ -56,7 +56,7 @@ class PoufiretApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
-      title: 'Poufiret',
+      title: 'TCHILMIN',
       navigatorKey: navigatorNotifications,
       theme: _themeClair,
       darkTheme: _themeSombre,

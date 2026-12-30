@@ -34,7 +34,7 @@ class EcranMiseAJour extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = info.message.isNotEmpty
         ? info.message
-        : 'Une nouvelle version de Poufiret est disponible. '
+        : 'Une nouvelle version de TCHILMIN est disponible. '
             'Mettez à jour l\'application pour continuer.';
 
     return PopScope(
